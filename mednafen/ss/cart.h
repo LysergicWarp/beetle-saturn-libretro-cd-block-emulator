@@ -123,6 +123,8 @@ enum
 
  CART_STV	 = 0x700,	// Sega Titan Video (ST-V) arcade hardware
 
+ CART_HOST	 = 0x900,	// The frontend's own
+
  CART_BOOTROM = 0xF00
 };
 

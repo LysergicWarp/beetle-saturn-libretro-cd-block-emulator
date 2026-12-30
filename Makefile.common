@@ -79,6 +79,7 @@ SOURCES_C += \
 	     $(CORE_EMU_DIR)/cart/cs1ram.c \
 	     $(CORE_EMU_DIR)/cart/bootrom.c \
 	     $(CORE_EMU_DIR)/cart/extram.c \
+	     $(CORE_EMU_DIR)/cart/host.c \
 	     $(CORE_EMU_DIR)/cart/rom.c \
 	     $(CORE_EMU_DIR)/cart/stv.c \
 	     $(CORE_EMU_DIR)/cart/stv_5881.c \

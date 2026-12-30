@@ -4213,6 +4213,13 @@ MDFN_COLD void SCU_Init(void)
  DSP_Init();
 }
 
+/* The single-access wait setting of CS0 or CS1, for a cartridge outside the
+ * core (cart/host.c) */
+unsigned SCU_GetCartWaits(uint32_t A)
+{
+ return (ASR0 >> ((A & 0x04000000) ? 4 : 20)) & 0xF;
+}
+
 void SCU_Reset(bool powering_up)
 {
  ILevel = IVec = 0;

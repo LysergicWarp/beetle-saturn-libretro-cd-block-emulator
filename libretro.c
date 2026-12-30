@@ -38,6 +38,7 @@
 #include "mednafen/ss/cart.h"
 #include "mednafen/ss/cart/stv.h"
 #include "mednafen/ss/cart/backup.h"
+#include "mednafen/ss/cart/host.h"
 #include "mednafen/ss/db.h"
 #include "mednafen/ss/smpc.h"
 #include "mednafen/ss/stvio.h"
@@ -515,6 +516,15 @@ static void check_variables(bool startup)
          setting_cart = CART_KOF95;
       else if (!strcmp(var.value, "Ultraman: Hikari no Kyojin Densetsu") || !strcmp(var.value, "ultraman"))
          setting_cart = CART_ULTRAMAN;
+      /* Not in the option list: only for a frontend that has a cartridge */
+      else if (!strcmp(var.value, "Host"))
+      {
+         const struct ss_host_cart *host = NULL;
+
+         if (environ_cb(SS_ENVIRONMENT_GET_HOST_CART, (void*)&host))
+            CART_Host_Set(host);
+         setting_cart = CART_HOST;
+      }
    }
 
    var.key = "beetle_saturn_multitap_port1";

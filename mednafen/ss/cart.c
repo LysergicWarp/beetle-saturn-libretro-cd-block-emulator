@@ -46,6 +46,7 @@
 #include "cart/cs1ram.h"
 #include "cart/bootrom.h"
 #include "cart/extram.h"
+#include "cart/host.h"
 /* #include "cart/nlmodem.h" */
 #include "cart/rom.h"
 #include "cart/ar4mp.h"
@@ -237,6 +238,11 @@ bool CART_Init(const int cart_type, const struct STVROMSource *rom_src, const ch
 
       case CART_CS1RAM_16M:
          CART_CS1RAM_Init(&Cart);
+         break;
+
+      case CART_HOST:
+         if(!CART_Host_Init(&Cart))
+            return false;
          break;
 
       case CART_BOOTROM:
